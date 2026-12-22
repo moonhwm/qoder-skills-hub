@@ -1,6 +1,8 @@
 # Qoder 技能库
 
-92 件可复用 Qoder 技能。一个目录一件技能：SKILL.md 是入口，scripts/ 与 references/ 是伴随文件。
+110 件可复用 Qoder 技能。一个目录一件技能：SKILL.md 是入口，scripts/ 与 references/ 是伴随文件。
+
+> 计数口径（2026-12-22 实测）：顶层技能目录 111 个，其中 110 个带 `SKILL.md`（`minimax-skills-cairn` 是 9 个子技能目录的合集，不计单件）。另有大体量 vendored 合集自带子技能（`k3-everything-archive` 169、`gitlab-cli-guide` 38、`minimax-skills-cairn` 9 等），不计入件数。
 
 ## 目录约定
 
@@ -47,26 +49,28 @@ verify 一致时打印根哈希并以 0 退出；不一致时列出差异文件�
 
 | 文件 | 内容 | 生成器 |
 |---|---|---|
-| docs/skill-index-zh.json | 92 件技能中文关键词与一句话摘要 | tools/gen-keywords.cjs |
+| docs/skill-index-zh.json | 92 件技能中文关键词与一句话摘要（2026-10-08 快照，未覆盖后增 18 件） | tools/gen-keywords.cjs |
 | docs/skill-graph.json | 技能交叉引用图（关键词交集/直呼检测） | tools/gen-graph.cjs |
-| docs/evals/*.json | 每件 3 条调度评测用例（触发语/期望/判定词） | tools/evals-gen.cjs |
+| docs/evals/*.json | 每件 3 条调度评测用例（触发语/期望/判定词；同为 92 件快照） | tools/evals-gen.cjs |
 | docs/sinicize-ledger.jsonl | 注释汉化台账（块级、含 token 计数） | tools/sinicize.cjs |
 
 派生件均可重跑再生；重跑后须重新 gen 梅克尔树。
 
+> 快照缺口（2026-12-22 核对）：`docs/skill-index-zh.json` 与 `docs/evals/` 停在 2026-10-08 的 92 件，实际顶层技能已 110 件，差 18 件（compshare-cli／moonforge-ops／github-mirror-sync-ops／quota-ledger-ops／ima-skill／tongtu-hub／vector-verdict-ops／loop-dual-pillar-ops／video-seer／govdoc-compliance-ops／seat-naming-ops／hyper3d-rodin-mcp／moongate-craft 等）。重跑 `gen-keywords.cjs` 需 `PLAN_KEY`（百炼端点），本仓内不存密钥；关键词与评测用例属生成内容，不得手写填充，故本轮只登记缺口不补派生件。
+
 ## 检索与调度评测
 
-名录是平铺的 92 行；「干什么用哪件」请走检索层，勿逐行扫表：
+名录是平铺的 110 行；「干什么用哪件」请走检索层，勿逐行扫表：
 
 | 资产 | 用途 | 消费示例 |
 |---|---|---|
-| [docs/skill-index-zh.json](./docs/skill-index-zh.json) | 92 件 × 8 中文关键词 + 一句摘要 | `jq -r '.entries \| to_entries[] \| select(.value.keywords + [.key] \| join(" ") \| test("舆情")) \| .key' docs/skill-index-zh.json` |
+| [docs/skill-index-zh.json](./docs/skill-index-zh.json) | 92 件 × 8 中文关键词 + 一句摘要（快照，覆盖 110 件中的 92 件） | `jq -r '.entries \| to_entries[] \| select(.value.keywords + [.key] \| join(" ") \| test("舆情")) \| .key' docs/skill-index-zh.json` |
 | [docs/skill-graph.json](./docs/skill-graph.json) | 57 边交叉引用图，找枢纽与邻居 | 读 `topHubs` / `edges`，从枢纽件顺藤摸瓜 |
 | [docs/evals/](./docs/evals/) | 每件 3 条调度评测（触发语/期望/判定词，共 276 例） | 新增技能前先跑同名 eval 验触发面是否撞车 |
 
 agent 用法：读 `entries.<技能名>.keywords` 与 `summary_zh` 做触发面比对；拿不准时以 evals 的触发语做回归。
 
-## 技能索引（97 件）
+## 技能索引（110 件）
 
 | 技能 | 说明 |
 |---|---|
@@ -83,6 +87,7 @@ agent 用法：读 `entries.<技能名>.keywords` 与 `summary_zh` 做触发面�
 | [cn-housing-finder](./cn-housing-finder/) | 国内租房/买房房源初筛与结构化——web_search 初筛 + web_open_url 抓详情 + 本地解析器出对比表。当用户要"找房/租房/买房/房源对比/看房清单"时触发。整合自 zhangchushu/cn-housing-mcp… |
 | [cognitive-exoskeleton](./cognitive-exoskeleton/) | 将 agent 集群作为用户的认知外骨骼，由用户输入意图与选择题式判断，agent 执行调研、推导、落地与证据链构建。适用于数学方法选择（涵盖拉普拉斯变换、傅里叶变换、重整化群、线性代数、变分、概率统计的选用与防误用）、函数拟合（依据幂律/… |
 | [commute-school-optimizer](./commute-school-optimizer/) | 通勤×择校综合寻优技能。当用户在择校（学校选择）、居住/就业选址、学区房决策视野下需要量化交通通勤成本并参与多目标排序时使用。触发词：通勤、通学、择校、学校选择、上学路径、交通成本、火车票、高铁、12306、航班、通勤时间、学区房、时间成本… |
+| [compshare-cli](./compshare-cli/) | Manage CompShare GPU cloud resources and MiniMax H3 video, image, and speech tasks through the comps… |
 | [consignment-intake-ops](./consignment-intake-ops/) | [项目技能] 交割接收运维——函询交割的统一接收与台账：子代理派单/跨会话交接/技能写回/回执摆渡等一切交割事项的登记、状态机（发出→已收→验收中→已交割/退回+发件方撤回）、总览看板与逾期扫描。触发（满足任一）：①用户说「交割」「接收情况… |
 | [coordination-letter](./coordination-letter/) | > |
 | [corpus-value-distiller](./corpus-value-distiller/) | 已获取语料库（公众号文章、批量网页、文档集合等结构化 JSONL/索引）的价值榨取工作流。当用户要求"榨干这批语料/这批文章还有什么用/蒸馏进技能/语料价值测绘/把这批内容整合进技能库"时触发；覆盖三相位——价值测绘（主题聚类+归宿映射）、… |
@@ -102,13 +107,17 @@ agent 用法：读 `entries.<技能名>.keywords` 与 `summary_zh` 做触发面�
 | [forge-round-robin-ops](./forge-round-robin-ops/) | > 技能轮铸调度官——一批待锻技能的名册登记、能跑门（Phase A 静态可运行性）、轮铸排期（Phase B 完善轮）与裁定回录。 当用户说「排期轮铸」「轮铸这些技能」「技能排队锻造」「先能跑再完善」「锻造排期」「roster forge |
 | [fusion-cast-ops](./fusion-cast-ops/) | [项目技能] 整合熔铸元技能——把持续问答萃取成卡、正交沉淀入册、外池 LLM 轮铸裁定、四检闸验证的自包含循环（萃-排-铸-验）。触发（满足任一）：「萃取这张卡」「沉淀入册」「轮铸这轮」「测撞注册」「整合熔铸」「fusion cast」； |
 | [fusion-program-audit](./fusion-program-audit/) | 高校核聚变方向"聚变期权"真伪核查与考研择校评级。当用户需要判断某校宣称的核聚变/聚变/等离子体物理方向是实质布局还是标签嫁接、核查托卡马克/仿星器/直线装置真实状态、考研择校/读研择校中核查导师方向与学科实力、识别实验室核查/虚假宣传时使… |
+| [github-mirror-sync-ops](./github-mirror-sync-ops/) | [项目技能] GitHub 镜像同步运维——把本地文件树（技能库/文书/静态站点）经 GitHub 通道同步到远端仓库的「推送车道选型 + 逐字节核验 + 失真结案」纪律。触发（满足任一）：①用户说「… |
 | [gitlab-cli-guide](./gitlab-cli-guide/) | 提供 GitLab 命令行工具（glab）的完整参考与自动化脚本，涵盖超过30个子命令，包括合并请求创建与审查、CI/CD流水线调试、Issue管理、仓库操作和认证配置等核心工作流。适用于通过终端管理MR/Issue、调试CI失败任务、批量… |
 | [goal-child-ops](./goal-child-ops/) | 赤子续行（目标系统×尼采孩子姿态的融合纪律·临时技能）将goal-mode的目标状态机（objective/verifier/迭代/complete/blocked）视为棋盘规则，以尼采三种变形的第三阶「孩子」（游戏、创造新价值、神圣的肯定… |
+| [govdoc-compliance-ops](./govdoc-compliance-ops/) | [项目技能] 公文合规预检门——政府职能部门党组学术技术成员视角规范化文书的出稿前静态检查：术语一致性检查（党组纪律×学术技术规范双框架词表、视角混杂与模糊术语检出）、格式合规性预检（OTL 编写总署… |
 | [grad-advisor-outreach](./grad-advisor-outreach/) | 学术导师套磁与外联协议（AAPP, Academic Advisor Profiling Protocol）。用于硕士/博士申请中的导师筛选、约束识别、套磁信撰写与发送跟踪。触发场景：用户要联系导师/教授、写套磁信或 cold email、… |
 | [grad-path-scorer](./grad-path-scorer/) | [项目技能] 升学路径加权评分引擎（硕士择校 × 申博衔接特化）。当用户需要评估硕士院校选择、量化「学术断头路」风险、建模申博衔接能力、模拟导师指导舒适度对读博意愿的扰动漂移、计算反悔成本非线性放大、对院校做多维加权排序并输出置信度标注时使… |
 | [hifi-integration-umbrella](./hifi-integration-umbrella/) | 高保真整合伞（临时技能）——将名录实载技能（件数以 references/roster.md 当时实载为准）高保真整合为一张协奏目录与统一调用规程：引用不复制、逐件法定描述蒸馏、冲突仲裁次序、日落条款、随锚扩编。触发（满足任一）：①用户说「… |
 | [home-network-troubleshooter](./home-network-troubleshooter/) | 家庭/小型办公网络故障的分层定位与修复程序，特化华为坤灵 ePlusSoHo 多 AP 组网（AP162 面板、AC 管理）。当用户报告"电脑网页打不开但 QQ/微信能上""手机能上网电脑不行""同一 WiFi 下部分设备断网""网页 ER… |
 | [humanizer-zh](./humanizer-zh/) | 去除中文文本的 AI 生成痕迹并重建真实感，覆盖写作与改稿双场景。当用户请求润色、编辑、改写文本，或提及去除 AI 味/AI 痕迹、让文本更人性化、听起来不像 AI 写的、写得干练一点、调整叙事动机或说话位置时触发。三层诊断（义理/考据/辞… |
+| [hyper3d-rodin-mcp](./hyper3d-rodin-mcp/) | 配置并核验 Hyper3D Rodin MCP 服务（Streamable HTTP， https://api.hyper3d.com/api/mcp，OAuth 授权），并指导使用其 7 件 rod… |
+| [ima-skill](./ima-skill/) | 统一的 IMA OpenAPI 技能，支持笔记管理和知识库操作。 当用户提到知识库、资料库、笔记、备忘录、记事，或者想要上传文件、添加网页到知识库、 搜索知识库内容、搜索/浏览/创建/编辑笔记时，使用… |
 | [intl-case-intf](./intl-case-intf/) | 国际法案例接口件（临时技能）——CJEU CELLAR 官方 SPARQL 与 ECtHR HUDOC 事实型公开端点的只读薄封装 + SQLite FTS5/BM25 本地索引，统一引证契约 {title,url,snippet,cour… |
 | [iteration-convergence-ops](./iteration-convergence-ops/) | 长周期项目在多轮对话中的版本迭代管理方法论：持久化优先（每轮必落盘并 ls 核验，杜绝'声称完成但未落盘'）、版本号诚实（git 风格版本语义与变更日志，禁止跨版本号夸大）、批判-解构-重整-收敛四拍元循环（含致命错点表与收敛标准）、平台版… |
 | [k3-channel-ops](./k3-channel-ops/) | [项目技能] K3/集群甲通路搭建与运维——自研搭建并优化跨会话消息通路（「通道库」 总线），使所有 K3/集群甲工作时能及时变革相关动作。触发（满足任一）：①用户说「通路」「搭建通路」「优化通路」「通道」「总线」「broadcasts」「… |
@@ -118,9 +127,12 @@ agent 用法：读 `entries.<技能名>.keywords` 与 `summary_zh` 做触发面�
 | [k8s-cluster-ops](./k8s-cluster-ops/) | 通过 kubectl 命令行工具管理 Kubernetes 集群，执行查询资源状态、部署应用、查看日志、调试容器、切换上下文和监控集群健康等操作。适用于日常运维、发布和故障排查。当用户询问集群状态、Pod/Deployment信息、查看日志… |
 | [livability-audit-swarm](./livability-audit-swarm/) | 宜居文档审计蜂群负责城市宜居度/舒适度文档的蜂群审计与直接修复编排。当用户要求审计、核查、修复或治理「城市宜居度/住房压力/宿舍舒适度/就读舒适度」有关文档（评分系统文档、报告、配置、数据文件）时使用；也用于把宿舍舒适度等暂缓项纳入远景排期… |
 | [long-table-harvest-ops](./long-table-harvest-ops/) | 长表逐字收割完整性规程——对超长网页表格/名单（数百至数千行：官方公示名单、成绩表、职位表、目录全表等）做逐字（verbatim）收割时的防伪造完整性协议：干净上下文子代理分段收割、抓后立即连写（每块≤120行）、源被压缩隐藏即停写重抓、绝… |
+| [loop-dual-pillar-ops](./loop-dual-pillar-ops/) | [项目技能] Loop 双柱熔铸门——Loop 工程双柱（goal-child-ops×zijue-self-determination）的合一调用入口与件内路由层：一次触发，路由闸三档分流（推进域走… |
 | [ls-bus-format-ops](./ls-bus-format-ops/) | 本地工作目录"格式化"安全流程——先 ls 扫描生成分类清单（保留"自我设定"类文件），清单上传总线留痕，凭清单哈希令牌执行格式化。三重安全闸：dry-run 默认、批准令牌、KEEP 双保险与漂移检测；四相位 Hook 与全链路梯度化防 I/O 洪峰… |
 | [medical-career-transition](./medical-career-transition/) | 医学背景者的转行与就业特化决策支持。当用户讨论医学转行、医学生就业、医生转行、医学生职业规划、离职、规培退出、医学硕士/博士不进临床的出路时触发；覆盖 MSL（医学联络官）、医学事务（MA）、医学写作、医学编辑、CRA、CRC、医药代表/器… |
 | [medical-malpractice-criminal-review](./medical-malpractice-criminal-review/) | 医疗事故刑事案件特化审查。用于评估医疗行为是否构成医疗事故罪、非法行医罪或过失致人死亡罪，输出责任比例、责任等级、罪名建议、处置方案及司法风险提示。基于刑法第335条、第336条、第233条、《医疗事故处理条例》及真实司法判例校准。触发场景… |
+| [moonforge-ops](./moonforge-ops/) | 月门注造司——「经验→规程→注造」统一管线为骨干、沉浸大门为专域模块的网页生产技能。主干：把已核查的前沿案例（证据分级）蒸馏成经验卡，再以规程注造网页（单文件 HTML 优先、数据可钻取、QA 钩子断… |
+| [moongate-craft](./moongate-craft/) | 沉浸式大门（月门）网页锻造术——三维实体场景 × 授时昼夜双相 × 序章媒体池 × 全域自由交互 × QA 钩子可断言 × FUSE 安全写盘。 当用户要「做一个有仪式感的大门/开场页」「three.… |
 | [multi-dimensional-option-scoring](./multi-dimensional-option-scoring/) | 多维打分参谋是在不确定性环境下对多个选项（如择校、择业、投资标的、技术路线、软件供应商等）进行量化排序与风险分级的决策框架。适用于需对多候选对象（如挑三家软件供应商）进行列表对比、根据价格、售后与稳定性等指标设定不同权重并加权打分，或需构建… |
 | [night-playground-ops](./night-playground-ops/) | 项目工作区甲运维——把「用户睡眠时段的自治玩耍/兴趣研究」这一目标本身内置化为自我维持运营的技能：目标即本体，开园→预算报备→五拍玩耍→停车线→晨报→留眠交接，闭环自续。触发（满足任一）：①用户说「项目工作区甲」「自己玩」「今夜自治」「你睡… |
 | [notary-legal-upload](./notary-legal-upload/) | 涉外公证办理、法律文书签署上传、电子证据哈希/区块链存证三合一范式。当用户需要办理翻译公证（毕业证/学位证/成绩单等涉外学历公证）、海牙认证（附加证明书）、留学/移民材料公证；需要签署并上传带法律效力的文件（个人数据处理同意书、数据同意书、… |
@@ -139,12 +151,14 @@ agent 用法：读 `entries.<技能名>.keywords` 与 `summary_zh` 做触发面�
 | [quant-frontier-lab](./quant-frontier-lab/) | 前沿算法实验台——教学级量化算法工具箱，覆盖 Gale-Shapley 志愿填报匹配、PSM 倾向得分/因果推断、DID 前置评估、SIR 传染模型（Gillespie/链二项式/边基分区）、谱半径免疫、MAML/Reptile 元学习玩具… |
 | [quant-lab-ops](./quant-lab-ops/) | quant-lab 量化工作台的口径纪律：费用、T+1、防未来函数、输出规范。当用户让我在 quant-lab 目录做数据、回测、推演、寻优相关工作时使用。 |
 | [quota-guard-ops](./quota-guard-ops/) | [项目技能] 额度守护运维——自主检测额度包/月订阅消耗信号，按 Q0–Q3 四档程式自适应运作，不逃逸前提下高性能输出。触发（满足任一）：①出现 quota 耗尽/加油包提示/「额度不足 去升级」徽标类信号；②用户说「额度」「加油包」「q… |
+| [quota-ledger-ops](./quota-ledger-ops/) | [项目技能] 额度账本运维（额度自评）——事前估算+逐阶段记账+超限策略+结项报告的完整闭环：①预算解析（元/额度池%/token 三口径互转，价目锚点可查）②任务定档（浅/中/深三档×子代理规模→t… |
 | [registry-knowledge-ops](./registry-knowledge-ops/) | [项目技能] 注册处知识库——技能迭代注册处（/mnt/agents/upload/skill-iteration-registry/）的全文检索、锚链调阅与 INDEX 分区导览（用户侧主权件）。触发（满足任一）：①用户说「查注册处」「台… |
 | [release-gate-audit](./release-gate-audit/) | [项目技能] 外发/公开发布的事前审查闸门（v2.5.8 代码外发禁令的操作化）。当任何内容要流出沙箱——GitHub 建仓/推送、网盘分享、网页公开发布、给第三方发送文件——必须先过本闸门：五道漏洞审查（范围/时限/撤销/逃逸面/红线）+… |
 | [retirement-guard-ops](./retirement-guard-ops/) | 退休保卫局——审计并压缩「阻止用户退休的注意力债主」，把自治系统对真人的打扰降到每周一页纸。触发（满足任一）：①用户说「退休」「保皇党」「谁在阻止我退休」「别老烦我」「一周只打扰一次」或等价表述（含语音变体）；②自治生态（cron/子代理/… |
 | [rumor-chain-verifier](./rumor-chain-verifier/) | 本技能为复合传言的逻辑链拆解与断裂定位核查法，中文名传言拆链核查员。当用户提供看似环环相扣的网传说法并要求核实真伪时适用，涵盖政策类传言如上面发文要求XX、社会类传言如XX潮来了，以及附带数据或文件的截图、短视频与自媒体文章。同时用于核查他… |
 | [rust-browser-pilot](./rust-browser-pilot/) | 基于 Rust 开发的无头浏览器 obscura，采用单二进制内嵌渲染引擎，无需依赖系统 Chrome，通过 CDP 协议执行页面抓取、DOM 提取、截图、批量采集与反检测抓取。工具启动迅速，内存占用约 30MB，适用于网页抓取、自动化与 … |
 | [sandbox-project-ops](./sandbox-project-ops/) | 跨会话长期项目的沙箱运维规程：修复 shell(root) 与 ipython(uid 999) 双 uid 写权限冲突、沙箱重置后重建 pytest/git/pre-commit 环境（含 git safe.directory 所有权问题… |
+| [seat-naming-ops](./seat-naming-ops/) | 座席授名署——为 agent 集群座席/机器人同事/数字员工批量授予中文雅名（姓+名+字，典出《诗经》《易经》等）并同步人设锚点的编排技能。触发（满足任一）：①用户说「给这些同事/座席/agent 起… |
 | [sector-stock-rumorchain-pipeline](./sector-stock-rumorchain-pipeline/) | 行业研报+个股分析+舆情谣言链核查+东财股吧传闻采集的一体化管线（复合编排技能，已并收东财传闻哨兵本体）。当用户要求「生成某行业（如消费电子，可替换）的研报，并就某只股票（如 002681，可替换）进行相关分析，相关舆情走谣言链查询」时使用… |
 | [semantic-oncology-ops](./semantic-oncology-ops/) | [项目技能] 语义肿瘤防治运维——长对话上下文压缩避免、集群甲退化会话救活（严重退化下写出最小交割文档）、语义污染的癌症分期防治（早期预防/中期遏制/晚期治疗/转移防控/复发监测）、「通道库」跨模式交流通道、冗余自审计与定期运维。触发（满足… |
 | [senior-rumor-check](./senior-rumor-check/) | 银龄传言核查员——面向长辈（老年用户）的传言核查适老化前端封装。把 rumor-chain-verifier 的拆链定断结果翻译成大白话、一句话结论先行的核查回复，并在核查后主动给出：追问三句（帮长辈继续摸清传言来源与动机）、操作建议（查什… |
@@ -158,9 +172,12 @@ agent 用法：读 `entries.<技能名>.keywords` 与 `summary_zh` 做触发面�
 | [software-testing-guide](./software-testing-guide/) | 建立全面的软件QA测试流程，包括制定测试策略、按照Google AAA标准编写测试用例、执行测试计划、使用P0-P4分级追踪缺陷、计算质量指标（如通过率与覆盖率）以及生成每日/每周进度报告。提供完整的文档模板，可直接用于外包团队交接，并实施… |
 | [source-semantics-sentinel](./source-semantics-sentinel/) | 信源语义哨兵是融合信源验证通道与上升机制、投毒甄别、语义精度利刃与最小作用量路由的信息入口哨兵。当用户面对未听过的大V号发布的消息询问能否信，或导出竞品分析数据发现参数看着特别别扭需排查是否动过手脚时，本技能提供信源验证、来源核查与信源评级… |
 | [stat-verdict-ops](./stat-verdict-ops/) | [项目技能] 统计裁决室——通用统计检验落地引擎（用户侧主权件，先证伪后裁决）。触发（满足任一）：①用户说「统计检验」「显著性」「p 值」「t 检验」「卡方」「U 检验」「KS」「Fisher」「比例检验」「效应量」「置信区间」「这组数据有… |
+| [tongtu-hub](./tongtu-hub/) | 通途协作hub v4（熔铸版）——A2A 总线统一入口×跨会话消息通路运维一体件：Supabase cross_mode_channel 内部总线收发（register/broadcast/ping/… |
 | [travel-commute-planner](./travel-commute-planner/) | 出行与通勤的综合规划中枢（热插模块化整合 amap-travel-skill 与 commute-school-optimizer；v2.0 全量收编 集群甲五通道）。当用户需要查询火车/高铁精确票价（12306官方接口免key）、航班直飞… |
 | [unified-decision-suite](./unified-decision-suite/) | 统一决策套件是运行于四层架构（数据/证据/引擎/交付）之上的路径级与院校级决策薄编排层。适用于统一决策、决策管线、路径决策、院校决策、锁校匹配、志愿填报决策、帕累托前沿与 NSGA-II 三目标分层、hrank 分层序列、MCTS 时序决策… |
 | [up-distill-ops](./up-distill-ops/) | > |
+| [vector-verdict-ops](./vector-verdict-ops/) | 向量会裁复核署——多厂商向量模型（阿里百炼/腾讯TokenHub/智谱z.ai/火山引擎等 OpenAI 兼容嵌入端点）的对比使用、相似度会裁判定与案例复核台账：判定权交给向量函数与算术（双通道均达标… |
+| [video-seer](./video-seer/) | 从视频底层抽取帧与时序统计，让 agent 真能「看视频」。触发词：看视频、分析视频内容、抽帧、视频时序、场景切换检测、运动强度。产出元数据/切镜点/关键帧/亮度色彩/运动曲线的 JSON+MD 报告… |
 | [vision-intake-ops](./vision-intake-ops/) | [项目技能·强制入口] 视觉输入总门——图像输入统一路由+共享识读底座（伞件，三件本体不复制）。【强制】凡消息含图片/截图/照片（含静默上传、图文混排）必先经本件路由，禁绕过直读/凭印象猜。触发（任一）：①上传图片不知走哪件（拍题/文档/二… |
 | [vision-ocr-pipeline](./vision-ocr-pipeline/) | 图像识读管线负责截图与长图的识读及跨平台传输。采用本地OCR双引擎分工架构，由RapidOCR执行全文识别并交由tesseract完成数字核验；支持按字高阈值压图以降低token消耗，对超长图片进行长条切片处理，最终生成跨AI环境可用的自包… |
 | [web-security-audit](./web-security-audit/) | 基于 OWASP Top 10 (2021) 标准提供代码安全审查，逐项检查 SQL 注入、XSS、SSRF、访问控制、加密失败等常见漏洞，并给出具体的漏洞代码示例与修复方案。当用户需要代码安全审查、安全加固、渗透测试辅助，或提及 OWAS… |
@@ -178,6 +195,7 @@ agent 用法：读 `entries.<技能名>.keywords` 与 `summary_zh` 做触发面�
 | 2026-09-27 | 梅克尔树升级 SHA3-512；连通计划/陪跑方案/跨境总线研究/四平台内容包入册；调度度量与描述手术留痕 |
 | 2026-09-27 | 并入远端协作者 README 增补（检索与调度评测节、生成序铁律、缺口闭合说明，023b4e8 线） |
 | 2026-10-08 | ls-bus-format-ops v1.2.2 入册（92 件）：总线格式运维三段式「扫描→留痕→令牌执行」＋Hook＋梯度化（k3-govdoc-seat 线） |
+| 2026-12-22 | 计数校正：顶层技能实为 111 目录／110 件（原写 92、索引节写 97）；补入 13 件漏列技能行；派生件缺口（92→110 差 18）如实登记，未生成关键词与用例；MERKLE 按生成序铁律重跑 |
 
 ## 来源与署名
 
